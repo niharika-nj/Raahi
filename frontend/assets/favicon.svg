@@ -1,16 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="raahiRing" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0D9488"/>
-      <stop offset="50%" stop-color="#2563EB"/>
+    <linearGradient id="raahiMonoBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="60%" stop-color="#0F4C5C"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="raahiGold" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
       <stop offset="100%" stop-color="#F59E0B"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="18" fill="#0F172A"/>
-  <circle cx="32" cy="32" r="23" stroke="url(#raahiRing)" stroke-width="3.5"/>
-  <!-- Converging Railway Tracks -->
-  <path d="M18 49 L29 22 M46 49 L35 22" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round"/>
-  <path d="M22 42 H42 M25 35 H39 M27.5 28 H36.5" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round"/>
-  <!-- Horizon Star / Destination Beacon -->
-  <circle cx="32" cy="17" r="4.5" fill="#FBBF24"/>
+  <rect width="64" height="64" rx="16" fill="url(#raahiMonoBg)"/>
+  <!-- Twin Express Rail Tracks forming an abstract "R" + Forward Arrow -->
+  <path d="M18 48 V18 H34 C41 18 45 22 45 27.5 C45 33 41 36.5 34 36.5 H23" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31 36.5 L45 48" stroke="url(#raahiGold)" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Express Speed Rail Accent -->
+  <path d="M14 52 H50" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="46" cy="20" r="3" fill="#2DD4BF"/>
 </svg>
