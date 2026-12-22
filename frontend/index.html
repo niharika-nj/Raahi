@@ -41,20 +41,24 @@
   <div id="loadingScreen" class="loading-screen">
     <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
       <defs>
-        <linearGradient id="ldCrestBg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#0D9488" />
-          <stop offset="55%" stop-color="#2563EB" />
-          <stop offset="100%" stop-color="#0F172A" />
+        <linearGradient id="ldTrvBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0F172A" />
+          <stop offset="100%" stop-color="#0D9488" />
+        </linearGradient>
+        <linearGradient id="ldWinSky" x1="14" y1="10" x2="50" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0284C7" />
+          <stop offset="65%" stop-color="#38BDF8" />
+          <stop offset="100%" stop-color="#FDE047" />
         </linearGradient>
       </defs>
-      <rect width="64" height="64" rx="18" fill="url(#ldCrestBg)" />
-      <path d="M12 46 C22 46, 26 26, 40 26 H52" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round" />
-      <path d="M12 52 C26 52, 30 32, 44 32 H52" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round"
-        opacity="0.85" />
-      <path
-        d="M32 11 C25.5 11 20.5 16 20.5 22.5 C20.5 30.5 32 41 32 41 C32 41 43.5 30.5 43.5 22.5 C43.5 16 38.5 11 32 11 Z"
-        fill="#FBBF24" stroke="#0F172A" stroke-width="1.8" />
-      <circle cx="32" cy="22" r="4" fill="#0F172A" />
+      <rect width="64" height="64" rx="18" fill="url(#ldTrvBg)" />
+      <rect x="12" y="10" width="40" height="34" rx="10" fill="url(#ldWinSky)" stroke="#F8FAFC" stroke-width="2.5" />
+      <circle cx="40" cy="21" r="4.5" fill="#FEF08A" />
+      <path d="M13 36 Q24 27 34 34 T51 32 V43 H13 Z" fill="#0F4C5C" opacity="0.65" />
+      <circle cx="25" cy="26" r="4.5" fill="#0F172A" />
+      <path d="M17 42 C17 35 20.5 32 25 32 C29.5 32 33 35 33 42 Z" fill="#0F172A" />
+      <path d="M14 52 H50" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" />
+      <path d="M20 52 L24 47 M32 52 L32 47 M44 52 L40 47" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" />
     </svg>
     <div style="font-weight:800;font-size:1.35rem;letter-spacing:0.1em;">RAAHI</div>
     <div style="font-size:0.86rem;color:var(--text-muted);">Every journey has a better way.</div>
@@ -70,20 +74,24 @@
         <a class="brand-lockup" onclick="navigateTo('overview')">
           <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none">
             <defs>
-              <linearGradient id="sbCrestBg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#0D9488" />
-                <stop offset="55%" stop-color="#2563EB" />
-                <stop offset="100%" stop-color="#0F172A" />
+              <linearGradient id="sbTrvBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0F172A" />
+                <stop offset="100%" stop-color="#0D9488" />
+              </linearGradient>
+              <linearGradient id="sbWinSky" x1="14" y1="10" x2="50" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0284C7" />
+                <stop offset="65%" stop-color="#38BDF8" />
+                <stop offset="100%" stop-color="#FDE047" />
               </linearGradient>
             </defs>
-            <rect width="64" height="64" rx="18" fill="url(#sbCrestBg)" />
-            <path d="M12 46 C22 46, 26 26, 40 26 H52" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round" />
-            <path d="M12 52 C26 52, 30 32, 44 32 H52" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round"
-              opacity="0.85" />
-            <path
-              d="M32 11 C25.5 11 20.5 16 20.5 22.5 C20.5 30.5 32 41 32 41 C32 41 43.5 30.5 43.5 22.5 C43.5 16 38.5 11 32 11 Z"
-              fill="#FBBF24" stroke="#0F172A" stroke-width="1.8" />
-            <circle cx="32" cy="22" r="4" fill="#0F172A" />
+            <rect width="64" height="64" rx="18" fill="url(#sbTrvBg)" />
+            <rect x="12" y="10" width="40" height="34" rx="10" fill="url(#sbWinSky)" stroke="#F8FAFC" stroke-width="2.5" />
+            <circle cx="40" cy="21" r="4.5" fill="#FEF08A" />
+            <path d="M13 36 Q24 27 34 34 T51 32 V43 H13 Z" fill="#0F4C5C" opacity="0.65" />
+            <circle cx="25" cy="26" r="4.5" fill="#0F172A" />
+            <path d="M17 42 C17 35 20.5 32 25 32 C29.5 32 33 35 33 42 Z" fill="#0F172A" />
+            <path d="M14 52 H50" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" />
+            <path d="M20 52 L24 47 M32 52 L32 47 M44 52 L40 47" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" />
           </svg>
           <div class="brand-text-wrap">
             <span class="brand-name">RAAHI</span>
