@@ -1,0 +1,13 @@
+# Compiled C binaries and object files
+backend/*.exe
+backend/*.o
+backend/raahi_server
+
+# Runtime data files
+data/*.dat
+data/bridge_state.json
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
