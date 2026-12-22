@@ -1,20 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="raahiCrestBg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0D9488"/>
-      <stop offset="55%" stop-color="#2563EB"/>
-      <stop offset="100%" stop-color="#0F172A"/>
+    <linearGradient id="trvBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0D9488"/>
     </linearGradient>
-    <linearGradient id="raahiPin" x1="20" y1="12" x2="44" y2="48" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FEF08A"/>
-      <stop offset="100%" stop-color="#F59E0B"/>
+    <linearGradient id="winSky" x1="14" y1="10" x2="50" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="65%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#FDE047"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="18" fill="url(#raahiCrestBg)"/>
-  <!-- Sweeping Twin Journey Rails -->
-  <path d="M12 46 C22 46, 26 26, 40 26 H52" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
-  <path d="M12 52 C26 52, 30 32, 44 32 H52" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
-  <!-- Stylized Location Pin / Horizon Beacon -->
-  <path d="M32 11 C25.5 11 20.5 16 20.5 22.5 C20.5 30.5 32 41 32 41 C32 41 43.5 30.5 43.5 22.5 C43.5 16 38.5 11 32 11 Z" fill="url(#raahiPin)" stroke="#0F172A" stroke-width="1.8"/>
-  <circle cx="32" cy="22" r="4" fill="#0F172A"/>
+  <rect width="64" height="64" rx="18" fill="url(#trvBg)"/>
+  <!-- Train Window Frame -->
+  <rect x="12" y="10" width="40" height="34" rx="10" fill="url(#winSky)" stroke="#F8FAFC" stroke-width="2.5"/>
+  <!-- Sunrise & Distant Hills Outside Window -->
+  <circle cx="40" cy="21" r="4.5" fill="#FEF08A"/>
+  <path d="M13 36 Q24 27 34 34 T51 32 V43 H13 Z" fill="#0F4C5C" opacity="0.65"/>
+  <!-- Traveller Silhouette Inside Train -->
+  <circle cx="25" cy="26" r="4.5" fill="#0F172A"/>
+  <path d="M17 42 C17 35 20.5 32 25 32 C29.5 32 33 35 33 42 Z" fill="#0F172A"/>
+  <!-- Railway Track Below Window -->
+  <path d="M14 52 H50" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M20 52 L24 47 M32 52 L32 47 M44 52 L40 47" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
 </svg>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,10 +8,12 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet" />
   <script>
     /* Prevent theme flash before first paint */
-    (function() {
+    (function () {
       var saved = localStorage.getItem('raahi-theme');
       var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       var theme = saved || (prefersDark ? 'dark' : 'light');
@@ -19,6 +22,7 @@
   </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <!-- Role Transition Animation Overlay -->
   <div id="roleTransitionOverlay" class="role-transition-overlay">
@@ -27,7 +31,9 @@
       <div id="roleTransitionTitle" style="font-size:1.45rem;font-weight:800;letter-spacing:-0.01em;"></div>
       <div id="roleTransitionSub" style="font-size:0.9rem;color:var(--text-secondary);"></div>
       <div id="roleTransitionChips" class="role-transition-chips"></div>
-      <div class="loading-track" style="width:260px;"><div class="loading-train-bar"></div></div>
+      <div class="loading-track" style="width:260px;">
+        <div class="loading-train-bar"></div>
+      </div>
     </div>
   </div>
 
@@ -36,18 +42,25 @@
     <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
       <defs>
         <linearGradient id="ldCrestBg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#0D9488"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#0F172A"/>
+          <stop offset="0%" stop-color="#0D9488" />
+          <stop offset="55%" stop-color="#2563EB" />
+          <stop offset="100%" stop-color="#0F172A" />
         </linearGradient>
       </defs>
-      <rect width="64" height="64" rx="18" fill="url(#ldCrestBg)"/>
-      <path d="M12 46 C22 46, 26 26, 40 26 H52" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M12 52 C26 52, 30 32, 44 32 H52" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
-      <path d="M32 11 C25.5 11 20.5 16 20.5 22.5 C20.5 30.5 32 41 32 41 C32 41 43.5 30.5 43.5 22.5 C43.5 16 38.5 11 32 11 Z" fill="#FBBF24" stroke="#0F172A" stroke-width="1.8"/>
-      <circle cx="32" cy="22" r="4" fill="#0F172A"/>
+      <rect width="64" height="64" rx="18" fill="url(#ldCrestBg)" />
+      <path d="M12 46 C22 46, 26 26, 40 26 H52" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M12 52 C26 52, 30 32, 44 32 H52" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round"
+        opacity="0.85" />
+      <path
+        d="M32 11 C25.5 11 20.5 16 20.5 22.5 C20.5 30.5 32 41 32 41 C32 41 43.5 30.5 43.5 22.5 C43.5 16 38.5 11 32 11 Z"
+        fill="#FBBF24" stroke="#0F172A" stroke-width="1.8" />
+      <circle cx="32" cy="22" r="4" fill="#0F172A" />
     </svg>
     <div style="font-weight:800;font-size:1.35rem;letter-spacing:0.1em;">RAAHI</div>
     <div style="font-size:0.86rem;color:var(--text-muted);">Every journey has a better way.</div>
-    <div class="loading-track"><div class="loading-train-bar"></div></div>
+    <div class="loading-track">
+      <div class="loading-train-bar"></div>
+    </div>
   </div>
 
   <div class="app-shell">
@@ -58,14 +71,19 @@
           <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none">
             <defs>
               <linearGradient id="sbCrestBg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#0D9488"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#0F172A"/>
+                <stop offset="0%" stop-color="#0D9488" />
+                <stop offset="55%" stop-color="#2563EB" />
+                <stop offset="100%" stop-color="#0F172A" />
               </linearGradient>
             </defs>
-            <rect width="64" height="64" rx="18" fill="url(#sbCrestBg)"/>
-            <path d="M12 46 C22 46, 26 26, 40 26 H52" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M12 52 C26 52, 30 32, 44 32 H52" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
-            <path d="M32 11 C25.5 11 20.5 16 20.5 22.5 C20.5 30.5 32 41 32 41 C32 41 43.5 30.5 43.5 22.5 C43.5 16 38.5 11 32 11 Z" fill="#FBBF24" stroke="#0F172A" stroke-width="1.8"/>
-            <circle cx="32" cy="22" r="4" fill="#0F172A"/>
+            <rect width="64" height="64" rx="18" fill="url(#sbCrestBg)" />
+            <path d="M12 46 C22 46, 26 26, 40 26 H52" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M12 52 C26 52, 30 32, 44 32 H52" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round"
+              opacity="0.85" />
+            <path
+              d="M32 11 C25.5 11 20.5 16 20.5 22.5 C20.5 30.5 32 41 32 41 C32 41 43.5 30.5 43.5 22.5 C43.5 16 38.5 11 32 11 Z"
+              fill="#FBBF24" stroke="#0F172A" stroke-width="1.8" />
+            <circle cx="32" cy="22" r="4" fill="#0F172A" />
           </svg>
           <div class="brand-text-wrap">
             <span class="brand-name">RAAHI</span>
@@ -79,79 +97,153 @@
         <div class="nav-group-label" data-role-scope="traveller">Traveller Journey</div>
         <div class="nav-group-label" data-role-scope="admin" style="display:none;">Admin Operations</div>
 
-        <button class="nav-item" data-page="admin-console" data-role-scope="admin" style="display:none;" onclick="navigateTo('admin-console')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <button class="nav-item" data-page="admin-console" data-role-scope="admin" style="display:none;"
+          onclick="navigateTo('admin-console')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
           Admin Telemetry
         </button>
-        <button class="nav-item" data-page="admin-audit" data-role-scope="admin" style="display:none;" onclick="navigateTo('admin-audit')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11l-4 4-2-2"/></svg>
+        <button class="nav-item" data-page="admin-audit" data-role-scope="admin" style="display:none;"
+          onclick="navigateTo('admin-audit')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 11l-4 4-2-2" />
+          </svg>
           Passenger &amp; PNR Audit
         </button>
-        <button class="nav-item" data-page="admin-fleet" data-role-scope="admin" style="display:none;" onclick="navigateTo('admin-fleet')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+        <button class="nav-item" data-page="admin-fleet" data-role-scope="admin" style="display:none;"
+          onclick="navigateTo('admin-fleet')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M12 8v8M8 12h8" />
+          </svg>
           Fleet &amp; Station Manager
         </button>
 
-        <button class="nav-item active" data-page="overview" data-role-scope="traveller" onclick="navigateTo('overview')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <button class="nav-item active" data-page="overview" data-role-scope="traveller"
+          onclick="navigateTo('overview')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
           Overview
         </button>
-        <button class="nav-item" data-page="find-trains" data-role-scope="traveller" onclick="navigateTo('find-trains')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <button class="nav-item" data-page="find-trains" data-role-scope="traveller"
+          onclick="navigateTo('find-trains')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
           Find Trains
         </button>
-        <button class="nav-item" data-page="train-explorer" data-role-scope="both" onclick="navigateTo('train-explorer')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 17l-2 4M16 17l2 4"/></svg>
+        <button class="nav-item" data-page="train-explorer" data-role-scope="both"
+          onclick="navigateTo('train-explorer')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="3" width="16" height="14" rx="3" />
+            <path d="M4 11h16M8 17l-2 4M16 17l2 4" />
+          </svg>
           Train Schedules
         </button>
-        <button class="nav-item" data-page="book-tickets" data-role-scope="traveller" onclick="navigateTo('book-tickets')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
+        <button class="nav-item" data-page="book-tickets" data-role-scope="traveller"
+          onclick="navigateTo('book-tickets')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+          </svg>
           Book Tickets
         </button>
         <button class="nav-item" data-page="my-bookings" data-role-scope="both" onclick="navigateTo('my-bookings')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+            <path d="M14 2v6h6M16 13H8M16 17H8" />
+          </svg>
           Reservations Log
         </button>
         <button class="nav-item" data-page="pnr-status" data-role-scope="traveller" onclick="navigateTo('pnr-status')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
           PNR Status
         </button>
         <button class="nav-item" data-page="waiting-list" data-role-scope="both" onclick="navigateTo('waiting-list')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
           Waiting List Queue
         </button>
-        <button class="nav-item" data-page="seat-availability" data-role-scope="traveller" onclick="navigateTo('seat-availability')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4v4H7zM13 8h4v4h-4zM7 14h10v2H7z"/></svg>
+        <button class="nav-item" data-page="seat-availability" data-role-scope="traveller"
+          onclick="navigateTo('seat-availability')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M7 8h4v4H7zM13 8h4v4h-4zM7 14h10v2H7z" />
+          </svg>
           Seat Availability
         </button>
         <button class="nav-item" data-page="network-map" data-role-scope="both" onclick="navigateTo('network-map')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+            <line x1="9" y1="3" x2="9" y2="18" />
+            <line x1="15" y1="6" x2="15" y2="21" />
+          </svg>
           Railway Network Map
         </button>
 
         <div class="nav-group-label" data-role-scope="both">DSA &amp; Evaluation</div>
         <button class="nav-item" data-page="ds-lab" data-role-scope="both" onclick="navigateTo('ds-lab')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <ellipse cx="12" cy="5" rx="9" ry="3" />
+            <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+            <path d="M3 12a9 3 0 0 0 18 0" />
+          </svg>
           Data Structures Lab
         </button>
-        <button class="nav-item" data-page="algo-explorer" data-role-scope="traveller" onclick="navigateTo('algo-explorer')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <button class="nav-item" data-page="algo-explorer" data-role-scope="traveller"
+          onclick="navigateTo('algo-explorer')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
           Algorithm Explorer
         </button>
-        <button class="nav-item" data-page="c-implementation" data-role-scope="both" onclick="navigateTo('c-implementation')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <button class="nav-item" data-page="c-implementation" data-role-scope="both"
+          onclick="navigateTo('c-implementation')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
           C Implementation
         </button>
-        <button class="nav-item" data-page="project-report" data-role-scope="both" onclick="navigateTo('project-report')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <button class="nav-item" data-page="project-report" data-role-scope="both"
+          onclick="navigateTo('project-report')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+          </svg>
           Project Report
         </button>
-        <button class="nav-item" data-page="test-centre" data-role-scope="admin" style="display:none;" onclick="navigateTo('test-centre')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+        <button class="nav-item" data-page="test-centre" data-role-scope="admin" style="display:none;"
+          onclick="navigateTo('test-centre')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 12l2 2 4-4" />
+            <circle cx="12" cy="12" r="10" />
+          </svg>
           Testing Centre
         </button>
-        <button class="nav-item" data-page="about-raahi" data-role-scope="traveller" onclick="navigateTo('about-raahi')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <button class="nav-item" data-page="about-raahi" data-role-scope="traveller"
+          onclick="navigateTo('about-raahi')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
           About RAAHI
         </button>
       </nav>
@@ -175,21 +267,31 @@
         <div class="topbar-left">
           <button class="mobile-menu-btn" onclick="toggleSidebar(true)" aria-label="Open menu">&#9776;</button>
           <div class="topbar-search">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="globalQuickSearch" type="text" placeholder="Quick search train # or PNR..." onkeydown="if(event.key==='Enter') handleGlobalQuickSearch()" />
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input id="globalQuickSearch" type="text" placeholder="Quick search train # or PNR..."
+              onkeydown="if(event.key==='Enter') handleGlobalQuickSearch()" />
           </div>
         </div>
         <div class="topbar-right">
           <span id="currentDateBadge" class="date-badge"></span>
-          <button class="icon-btn" onclick="openActivityModal()" title="Live Activity Feed" aria-label="Activity Notifications">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <button class="icon-btn" onclick="openActivityModal()" title="Live Activity Feed"
+            aria-label="Activity Notifications">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
             <span class="notif-dot"></span>
           </button>
-          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme">
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()"
+            aria-label="Toggle Light/Dark Theme">
             <span id="themeIcon"></span>
             <span id="themeLabel">Dark</span>
           </button>
-          <button class="role-pill-btn" onclick="openAuthModal()" id="userProfileBtn" title="Switch Traveller / Admin Mode">
+          <button class="role-pill-btn" onclick="openAuthModal()" id="userProfileBtn"
+            title="Switch Traveller / Admin Mode">
             <span id="roleDot" style="width:8px;height:8px;border-radius:50%;background:currentColor;"></span>
             <span id="userRoleLabel">Traveller Mode</span>
           </button>
@@ -219,7 +321,8 @@
               <div class="hero-badge">RAAHI &bull; C Data Structures + Indian Rail Reference</div>
               <h1 class="hero-title">Your next journey starts here.</h1>
               <p class="hero-desc">
-                Discover verified Indian Railways corridors, explore interactive coach bays, reserve seats, and watch FIFO waiting-list promotions happen in real time.
+                Discover verified Indian Railways corridors, explore interactive coach bays, reserve seats, and watch
+                FIFO waiting-list promotions happen in real time.
               </p>
               <div class="hero-actions">
                 <button class="btn btn-primary" onclick="navigateTo('find-trains')">Explore Trains</button>
@@ -231,97 +334,122 @@
               <svg class="hero-svg" viewBox="0 0 500 280" fill="none">
                 <defs>
                   <linearGradient id="skyGrad" x1="0" y1="0" x2="500" y2="280" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#0B132B"/>
-                    <stop offset="55%" stop-color="#13315C"/>
-                    <stop offset="100%" stop-color="#0D9488" stop-opacity="0.45"/>
+                    <stop offset="0%" stop-color="#0B132B" />
+                    <stop offset="55%" stop-color="#13315C" />
+                    <stop offset="100%" stop-color="#0D9488" stop-opacity="0.45" />
                   </linearGradient>
                   <linearGradient id="coachBody" x1="0" y1="150" x2="0" y2="215" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#F8FAFC"/>
-                    <stop offset="75%" stop-color="#E2E8F0"/>
-                    <stop offset="100%" stop-color="#94A3B8"/>
+                    <stop offset="0%" stop-color="#F8FAFC" />
+                    <stop offset="75%" stop-color="#E2E8F0" />
+                    <stop offset="100%" stop-color="#94A3B8" />
                   </linearGradient>
                   <linearGradient id="noseGrad" x1="330" y1="155" x2="465" y2="212" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#F8FAFC"/>
-                    <stop offset="65%" stop-color="#CBD5E1"/>
-                    <stop offset="100%" stop-color="#0D9488"/>
+                    <stop offset="0%" stop-color="#F8FAFC" />
+                    <stop offset="65%" stop-color="#CBD5E1" />
+                    <stop offset="100%" stop-color="#0D9488" />
                   </linearGradient>
                   <linearGradient id="beamGrad" x1="450" y1="198" x2="500" y2="198" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.7"/>
-                    <stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/>
+                    <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#FEF08A" stop-opacity="0" />
                   </linearGradient>
                 </defs>
-                <rect width="500" height="280" rx="20" fill="url(#skyGrad)"/>
+                <rect width="500" height="280" rx="20" fill="url(#skyGrad)" />
 
                 <!-- Overhead Electric Catenary Wire & Pylons -->
-                <line x1="0" y1="108" x2="500" y2="108" stroke="#94A3B8" stroke-width="1.2" opacity="0.55"/>
-                <line x1="0" y1="118" x2="500" y2="118" stroke="#CBD5E1" stroke-width="1.5" opacity="0.7"/>
-                <path d="M90 104 V225 M260 104 V225 M430 104 V225" stroke="#64748B" stroke-width="2" opacity="0.35"/>
+                <line x1="0" y1="108" x2="500" y2="108" stroke="#94A3B8" stroke-width="1.2" opacity="0.55" />
+                <line x1="0" y1="118" x2="500" y2="118" stroke="#CBD5E1" stroke-width="1.5" opacity="0.7" />
+                <path d="M90 104 V225 M260 104 V225 M430 104 V225" stroke="#64748B" stroke-width="2" opacity="0.35" />
 
                 <!-- Distant Silhouetted Ridge & Viaduct -->
-                <path d="M0 198 Q85 155 175 186 T360 168 L500 192 V280 H0 Z" fill="#0F172A" opacity="0.45"/>
+                <path d="M0 198 Q85 155 175 186 T360 168 L500 192 V280 H0 Z" fill="#0F172A" opacity="0.45" />
 
                 <!-- Speed Lines -->
-                <line class="hero-speed-line" x1="180" y1="142" x2="255" y2="142" stroke="#2DD4BF" stroke-width="1.5" stroke-linecap="round"/>
-                <line class="hero-speed-line" x1="290" y1="134" x2="355" y2="134" stroke="#60A5FA" stroke-width="1.5" stroke-linecap="round" style="animation-delay:0.5s;"/>
+                <line class="hero-speed-line" x1="180" y1="142" x2="255" y2="142" stroke="#2DD4BF" stroke-width="1.5"
+                  stroke-linecap="round" />
+                <line class="hero-speed-line" x1="290" y1="134" x2="355" y2="134" stroke="#60A5FA" stroke-width="1.5"
+                  stroke-linecap="round" style="animation-delay:0.5s;" />
 
                 <!-- Ballast & Animated Scrolling Railway Track -->
-                <rect x="0" y="220" width="500" height="60" fill="#0F172A" opacity="0.75"/>
-                <line x1="0" y1="222" x2="500" y2="222" stroke="#94A3B8" stroke-width="3"/>
-                <line class="hero-sleepers-scroll" x1="0" y1="228" x2="500" y2="228" stroke="#64748B" stroke-width="5" stroke-dasharray="10 18"/>
+                <rect x="0" y="220" width="500" height="60" fill="#0F172A" opacity="0.75" />
+                <line x1="0" y1="222" x2="500" y2="222" stroke="#94A3B8" stroke-width="3" />
+                <line class="hero-sleepers-scroll" x1="0" y1="228" x2="500" y2="228" stroke="#64748B" stroke-width="5"
+                  stroke-dasharray="10 18" />
 
                 <!-- Realistic High-Speed Indian Express Train (2 Coaches + Aerodynamic Locomotive) -->
                 <g class="animated-train-group">
                   <!-- Pantograph -->
-                  <path d="M292 156 L306 132 L296 118 M284 118 H310" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="298" cy="118" r="2.5" fill="#FDE047"/>
+                  <path d="M292 156 L306 132 L296 118 M284 118 H310" stroke="#E2E8F0" stroke-width="2"
+                    stroke-linecap="round" />
+                  <circle cx="298" cy="118" r="2.5" fill="#FDE047" />
 
                   <!-- Coach 1 -->
-                  <rect x="18" y="156" width="142" height="58" rx="6" fill="url(#coachBody)" stroke="#334155" stroke-width="1.2"/>
-                  <rect x="18" y="188" width="142" height="7" fill="#0D9488"/>
-                  <rect x="18" y="195" width="142" height="3" fill="#2563EB"/>
-                  <rect x="30" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="0.8"/>
-                  <rect x="58" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="0.8"/>
-                  <rect x="86" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="0.8"/>
-                  <rect x="114" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="0.8"/>
-                  <rect x="142" y="164" width="12" height="40" rx="2" fill="#CBD5E1" stroke="#64748B" stroke-width="0.8"/>
+                  <rect x="18" y="156" width="142" height="58" rx="6" fill="url(#coachBody)" stroke="#334155"
+                    stroke-width="1.2" />
+                  <rect x="18" y="188" width="142" height="7" fill="#0D9488" />
+                  <rect x="18" y="195" width="142" height="3" fill="#2563EB" />
+                  <rect x="30" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8"
+                    stroke-width="0.8" />
+                  <rect x="58" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8"
+                    stroke-width="0.8" />
+                  <rect x="86" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8"
+                    stroke-width="0.8" />
+                  <rect x="114" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8"
+                    stroke-width="0.8" />
+                  <rect x="142" y="164" width="12" height="40" rx="2" fill="#CBD5E1" stroke="#64748B"
+                    stroke-width="0.8" />
 
                   <!-- Vestibule -->
-                  <rect x="160" y="162" width="7" height="48" fill="#1E293B"/>
+                  <rect x="160" y="162" width="7" height="48" fill="#1E293B" />
 
                   <!-- Coach 2 -->
-                  <rect x="167" y="156" width="142" height="58" rx="6" fill="url(#coachBody)" stroke="#334155" stroke-width="1.2"/>
-                  <rect x="167" y="188" width="142" height="7" fill="#0D9488"/>
-                  <rect x="167" y="195" width="142" height="3" fill="#2563EB"/>
-                  <rect x="179" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="0.8"/>
-                  <rect x="207" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="0.8"/>
-                  <rect x="235" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="0.8"/>
-                  <rect x="263" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="0.8"/>
+                  <rect x="167" y="156" width="142" height="58" rx="6" fill="url(#coachBody)" stroke="#334155"
+                    stroke-width="1.2" />
+                  <rect x="167" y="188" width="142" height="7" fill="#0D9488" />
+                  <rect x="167" y="195" width="142" height="3" fill="#2563EB" />
+                  <rect x="179" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8"
+                    stroke-width="0.8" />
+                  <rect x="207" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8"
+                    stroke-width="0.8" />
+                  <rect x="235" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8"
+                    stroke-width="0.8" />
+                  <rect x="263" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8"
+                    stroke-width="0.8" />
 
                   <!-- Vestibule -->
-                  <rect x="309" y="162" width="7" height="48" fill="#1E293B"/>
+                  <rect x="309" y="162" width="7" height="48" fill="#1E293B" />
 
                   <!-- Aerodynamic Locomotive Head -->
-                  <path d="M316 156 H386 C424 156 456 178 466 205 C468 211 463 214 456 214 H316 V156 Z" fill="url(#noseGrad)" stroke="#334155" stroke-width="1.2"/>
-                  <path d="M316 188 H452 L457 195 H316 Z" fill="#0D9488"/>
-                  <path d="M316 195 H457 L460 198 H316 Z" fill="#F59E0B"/>
+                  <path d="M316 156 H386 C424 156 456 178 466 205 C468 211 463 214 456 214 H316 V156 Z"
+                    fill="url(#noseGrad)" stroke="#334155" stroke-width="1.2" />
+                  <path d="M316 188 H452 L457 195 H316 Z" fill="#0D9488" />
+                  <path d="M316 195 H457 L460 198 H316 Z" fill="#F59E0B" />
                   <!-- Cab Windshield -->
-                  <path d="M390 163 H418 C432 163 444 174 448 184 H390 V163 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
+                  <path d="M390 163 H418 C432 163 444 174 448 184 H390 V163 Z" fill="#0F172A" stroke="#38BDF8"
+                    stroke-width="1" />
                   <!-- Passenger Windows -->
-                  <rect x="330" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="0.8"/>
-                  <rect x="358" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="0.8"/>
+                  <rect x="330" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8"
+                    stroke-width="0.8" />
+                  <rect x="358" y="166" width="22" height="15" rx="3" fill="#0F172A" stroke="#38BDF8"
+                    stroke-width="0.8" />
 
                   <!-- Headlight & Beam -->
-                  <circle cx="454" cy="198" r="4" fill="#FEF08A"/>
-                  <polygon points="456,194 500,182 500,214 456,202" fill="url(#beamGrad)"/>
+                  <circle cx="454" cy="198" r="4" fill="#FEF08A" />
+                  <polygon points="456,194 500,182 500,214 456,202" fill="url(#beamGrad)" />
 
                   <!-- Bogies / Wheelsets -->
                   <g fill="#1E293B" stroke="#94A3B8" stroke-width="1.5">
-                    <circle cx="45" cy="217" r="6"/><circle cx="65" cy="217" r="6"/>
-                    <circle cx="125" cy="217" r="6"/><circle cx="145" cy="217" r="6"/>
-                    <circle cx="195" cy="217" r="6"/><circle cx="215" cy="217" r="6"/>
-                    <circle cx="275" cy="217" r="6"/><circle cx="295" cy="217" r="6"/>
-                    <circle cx="345" cy="217" r="6"/><circle cx="365" cy="217" r="6"/>
-                    <circle cx="415" cy="217" r="6"/><circle cx="435" cy="217" r="6"/>
+                    <circle cx="45" cy="217" r="6" />
+                    <circle cx="65" cy="217" r="6" />
+                    <circle cx="125" cy="217" r="6" />
+                    <circle cx="145" cy="217" r="6" />
+                    <circle cx="195" cy="217" r="6" />
+                    <circle cx="215" cy="217" r="6" />
+                    <circle cx="275" cy="217" r="6" />
+                    <circle cx="295" cy="217" r="6" />
+                    <circle cx="345" cy="217" r="6" />
+                    <circle cx="365" cy="217" r="6" />
+                    <circle cx="415" cy="217" r="6" />
+                    <circle cx="435" cy="217" r="6" />
                   </g>
                 </g>
               </svg>
@@ -330,7 +458,8 @@
 
           <!-- Quick Train Search Dock -->
           <div class="card search-dock" style="margin-bottom:24px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
               <h2 style="font-size:1.1rem;font-weight:700;">Search Trains Across India</h2>
               <span class="badge badge-info">Autocomplete backed by stations.dat</span>
             </div>
@@ -370,7 +499,8 @@
           <div class="metrics-grid" id="overviewMetricsGrid"></div>
 
           <!-- Popular Routes & How RAAHI Works -->
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-bottom:24px;">
+          <div
+            style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-bottom:24px;">
             <div class="card">
               <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:12px;">Popular Reference Corridors</h3>
               <div id="popularRoutesList" style="display:flex;flex-direction:column;gap:10px;"></div>
@@ -378,17 +508,22 @@
             <div class="card">
               <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:12px;">How RAAHI Reservation Works</h3>
               <div style="display:flex;flex-direction:column;gap:10px;font-size:0.88rem;color:var(--text-secondary);">
-                <div><strong>1. Search &amp; Sort (C Arrays):</strong> Filter verified reference trains via Linear or Binary Search and sort by departure, number, or distance.</div>
-                <div><strong>2. Seat Allocation:</strong> C backend inspects `seats.dat` to allocate an unoccupied berth or prevent duplicate reservations.</div>
-                <div><strong>3. FIFO Waiting List:</strong> If a coach is full, the passenger is enqueued into `waiting_list.dat` (GNWL/RLWL/PQWL/TQWL).</div>
-                <div><strong>4. Auto-Promotion:</strong> Cancelling a confirmed PNR frees the seat and immediately promotes the FIFO queue front to `CNF`.</div>
+                <div><strong>1. Search &amp; Sort (C Arrays):</strong> Filter verified reference trains via Linear or
+                  Binary Search and sort by departure, number, or distance.</div>
+                <div><strong>2. Seat Allocation:</strong> C backend inspects `seats.dat` to allocate an unoccupied berth
+                  or prevent duplicate reservations.</div>
+                <div><strong>3. FIFO Waiting List:</strong> If a coach is full, the passenger is enqueued into
+                  `waiting_list.dat` (GNWL/RLWL/PQWL/TQWL).</div>
+                <div><strong>4. Auto-Promotion:</strong> Cancelling a confirmed PNR frees the seat and immediately
+                  promotes the FIFO queue front to `CNF`.</div>
               </div>
             </div>
           </div>
 
           <!-- Live Activity Feed Preview -->
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
               <h3 style="font-size:1.05rem;font-weight:700;">Live System Activity Feed</h3>
               <button class="btn btn-secondary btn-sm" onclick="openActivityModal()">View All &amp; Filter</button>
             </div>
@@ -401,14 +536,16 @@
           <div class="section-header">
             <div>
               <h1 class="section-title">Find Trains</h1>
-              <p class="section-subtitle">Search and sort trains directly through the C backend search &amp; sorting engine.</p>
+              <p class="section-subtitle">Search and sort trains directly through the C backend search &amp; sorting
+                engine.</p>
             </div>
           </div>
           <div class="card" style="margin-bottom:20px;">
             <div class="form-grid">
               <div class="form-group">
                 <label class="form-label">From</label>
-                <input id="searchFrom" class="form-control" list="stationsDatalist" placeholder="Station code or name" />
+                <input id="searchFrom" class="form-control" list="stationsDatalist"
+                  placeholder="Station code or name" />
               </div>
               <div class="form-group">
                 <label class="form-label">To</label>
@@ -422,7 +559,11 @@
                 <label class="form-label">Class</label>
                 <select id="searchClass" class="form-control">
                   <option value="">All Classes</option>
-                  <option value="1A">1A</option><option value="2A">2A</option><option value="3A">3A</option><option value="SL">SL</option><option value="CC">CC</option>
+                  <option value="1A">1A</option>
+                  <option value="2A">2A</option>
+                  <option value="3A">3A</option>
+                  <option value="SL">SL</option>
+                  <option value="CC">CC</option>
                 </select>
               </div>
               <div class="form-group">
@@ -456,7 +597,8 @@
           <div class="section-header">
             <div>
               <h1 class="section-title">Train Explorer &amp; Timetables</h1>
-              <p class="section-subtitle">Official Indian Railways reference schedules with station-by-station halts and verification metadata.</p>
+              <p class="section-subtitle">Official Indian Railways reference schedules with station-by-station halts and
+                verification metadata.</p>
             </div>
           </div>
           <div id="trainExplorerList" style="display:flex;flex-direction:column;gap:16px;"></div>
@@ -467,7 +609,8 @@
           <div class="section-header">
             <div>
               <h1 class="section-title">Book Tickets</h1>
-              <p class="section-subtitle">Complete reservation workflow with real C seat allocation and automatic waiting-list queueing.</p>
+              <p class="section-subtitle">Complete reservation workflow with real C seat allocation and automatic
+                waiting-list queueing.</p>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px;">
@@ -499,7 +642,8 @@
                   </div>
                   <div class="form-group">
                     <label class="form-label">Age</label>
-                    <input id="bookAge" type="number" min="1" max="120" class="form-control" placeholder="28" required />
+                    <input id="bookAge" type="number" min="1" max="120" class="form-control" placeholder="28"
+                      required />
                   </div>
                   <div class="form-group">
                     <label class="form-label">Gender</label>
@@ -535,14 +679,18 @@
                     </select>
                   </div>
                 </div>
-                <div id="bookingSummaryBox" style="margin:16px 0;padding:14px;border-radius:10px;background:var(--bg-surface-alt);font-size:0.88rem;"></div>
-                <button type="submit" class="btn btn-primary" style="width:100%;">Confirm &amp; Process Reservation in C</button>
+                <div id="bookingSummaryBox"
+                  style="margin:16px 0;padding:14px;border-radius:10px;background:var(--bg-surface-alt);font-size:0.88rem;">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Confirm &amp; Process Reservation in
+                  C</button>
               </form>
             </div>
             <div class="card" id="bookingConfirmationPanel">
               <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:10px;">Live Booking Confirmation</h3>
               <p style="color:var(--text-muted);font-size:0.88rem;">
-                Submit the booking form to receive your simulated PNR, coach/berth allocation or FIFO waiting-list position, and printable ticket.
+                Submit the booking form to receive your simulated PNR, coach/berth allocation or FIFO waiting-list
+                position, and printable ticket.
               </p>
             </div>
           </div>
@@ -567,7 +715,15 @@
               <table>
                 <thead>
                   <tr>
-                    <th>PNR</th><th>Train</th><th>Passenger</th><th>Date</th><th>Class</th><th>Seat / WL</th><th>Status</th><th>Fare (Sim.)</th><th>Actions</th>
+                    <th>PNR</th>
+                    <th>Train</th>
+                    <th>Passenger</th>
+                    <th>Date</th>
+                    <th>Class</th>
+                    <th>Seat / WL</th>
+                    <th>Status</th>
+                    <th>Fare (Sim.)</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody id="bookingsTableBody"></tbody>
@@ -581,7 +737,8 @@
           <div class="section-header">
             <div>
               <h1 class="section-title">PNR Status Tracker</h1>
-              <p class="section-subtitle">Internal RAAHI booking-status tracker (educational simulation — not a live official IRCTC enquiry).</p>
+              <p class="section-subtitle">Internal RAAHI booking-status tracker (educational simulation — not a live
+                official IRCTC enquiry).</p>
             </div>
           </div>
           <div class="card" style="margin-bottom:20px;">
@@ -591,7 +748,9 @@
                 <input id="pnrLookupInput" class="form-control" placeholder="e.g. 45218010 or 45218014" />
               </div>
               <button class="btn btn-primary" onclick="lookupPnr()">Check PNR Status</button>
-              <button class="btn btn-secondary" onclick="document.getElementById('pnrLookupInput').value='45218014';lookupPnr();">Try WL Sample (45218014)</button>
+              <button class="btn btn-secondary"
+                onclick="document.getElementById('pnrLookupInput').value='45218014';lookupPnr();">Try WL Sample
+                (45218014)</button>
             </div>
           </div>
           <div id="pnrResultCard"></div>
@@ -602,17 +761,21 @@
           <div class="section-header">
             <div>
               <h1 class="section-title">Waiting List Tracker (FIFO Queue)</h1>
-              <p class="section-subtitle">Live First-In-First-Out queue stored in <code>waiting_list.dat</code> with automatic promotion on cancellation.</p>
+              <p class="section-subtitle">Live First-In-First-Out queue stored in <code>waiting_list.dat</code> with
+                automatic promotion on cancellation.</p>
             </div>
             <button class="btn btn-primary btn-sm" onclick="loadWaitingListSection()">Refresh Queue</button>
           </div>
           <div class="card" style="margin-bottom:18px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div
+              style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
               <h3 style="font-size:1.05rem;font-weight:700;">Live FIFO Queue Visualisation</h3>
               <span class="badge badge-wl">Simplified Academic FIFO Simulation</span>
             </div>
             <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:12px;">
-              In RAAHI, when a confirmed booking is cancelled, the C backend dequeues the front passenger (<code>WL 1</code>) and promotes them to <code>CNF</code>, shifting all subsequent positions. Official Indian Railways quotas (GNWL, RLWL, PQWL, TQWL, RAC, chart preparation) involve more complex rules.
+              In RAAHI, when a confirmed booking is cancelled, the C backend dequeues the front passenger
+              (<code>WL 1</code>) and promotes them to <code>CNF</code>, shifting all subsequent positions. Official
+              Indian Railways quotas (GNWL, RLWL, PQWL, TQWL, RAC, chart preparation) involve more complex rules.
             </p>
             <div id="liveQueueVisual" class="queue-track"></div>
           </div>
@@ -621,7 +784,16 @@
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr><th>PNR</th><th>Train</th><th>Class</th><th>Passenger</th><th>Category</th><th>Initial Pos</th><th>Current Pos</th><th>Enqueued At</th></tr>
+                  <tr>
+                    <th>PNR</th>
+                    <th>Train</th>
+                    <th>Class</th>
+                    <th>Passenger</th>
+                    <th>Category</th>
+                    <th>Initial Pos</th>
+                    <th>Current Pos</th>
+                    <th>Enqueued At</th>
+                  </tr>
                 </thead>
                 <tbody id="waitingListTableBody"></tbody>
               </table>
@@ -634,7 +806,8 @@
           <div class="section-header">
             <div>
               <h1 class="section-title">Seat Availability &amp; Coach Explorer</h1>
-              <p class="section-subtitle">Interactive coach seat map backed by <code>seats.dat</code>. Click any available seat to book it directly.</p>
+              <p class="section-subtitle">Interactive coach seat map backed by <code>seats.dat</code>. Click any
+                available seat to book it directly.</p>
             </div>
           </div>
           <div class="card" style="margin-bottom:18px;">
@@ -664,7 +837,8 @@
           <div class="section-header">
             <div>
               <h1 class="section-title">Railway Network Map</h1>
-              <p class="section-subtitle">Interactive Indian railway corridor visualisation with route highlighting and animated train movement.</p>
+              <p class="section-subtitle">Interactive Indian railway corridor visualisation with route highlighting and
+                animated train movement.</p>
             </div>
           </div>
           <div id="networkMapRoot"></div>
@@ -675,7 +849,8 @@
           <div class="section-header">
             <div>
               <h1 class="section-title">The Data Structures Behind RAAHI</h1>
-              <p class="section-subtitle">Interactive, animated demonstrations of every C data structure powering the reservation engine.</p>
+              <p class="section-subtitle">Interactive, animated demonstrations of every C data structure powering the
+                reservation engine.</p>
             </div>
           </div>
           <div id="dsLabRoot"></div>
@@ -686,7 +861,8 @@
           <div class="section-header">
             <div>
               <h1 class="section-title">Algorithms Powering RAAHI</h1>
-              <p class="section-subtitle">Step-by-step visualisations, C implementations, and time/space complexity of every implemented algorithm.</p>
+              <p class="section-subtitle">Step-by-step visualisations, C implementations, and time/space complexity of
+                every implemented algorithm.</p>
             </div>
           </div>
           <div id="algoExplorerRoot"></div>
@@ -697,7 +873,9 @@
           <div class="section-header">
             <div>
               <h1 class="section-title">Under the Hood: Built with C</h1>
-              <p class="section-subtitle">Live source code explorer serving the actual <code>backend/*.c</code> and <code>backend/*.h</code> files from the C server.</p>
+              <p class="section-subtitle">Live source code explorer serving the actual <code>backend/*.c</code> and
+                <code>backend/*.h</code> files from the C server.
+              </p>
             </div>
           </div>
           <div class="card">
@@ -712,7 +890,8 @@
               <button class="tab-btn" onclick="loadCSource('file_manager.c', this)">file_manager.c</button>
               <button class="tab-btn" onclick="loadCSource('json_handler.c', this)">json_handler.c</button>
             </div>
-            <div id="cSourceFilename" style="font-size:0.85rem;font-weight:700;margin-bottom:8px;color:var(--accent-primary);"></div>
+            <div id="cSourceFilename"
+              style="font-size:0.85rem;font-weight:700;margin-bottom:8px;color:var(--accent-primary);"></div>
             <pre id="cSourceCodeViewer" class="code-viewer">Loading C source code...</pre>
           </div>
         </section>
@@ -722,7 +901,8 @@
           <div class="section-header">
             <div>
               <h1 class="section-title">Project Report</h1>
-              <p class="section-subtitle">RAAHI — Railway Reservation and Waiting List Management System Using C Programming (23 Chapters &amp; Diagrams).</p>
+              <p class="section-subtitle">RAAHI — Railway Reservation and Waiting List Management System Using C
+                Programming (23 Chapters &amp; Diagrams).</p>
             </div>
             <button class="btn btn-secondary btn-sm" onclick="window.print()">Print Report</button>
           </div>
@@ -736,7 +916,8 @@
               <h1 class="section-title">Testing &amp; Demonstration Centre</h1>
               <p class="section-subtitle">Faculty evaluation test suite and live end-to-end demonstration flow.</p>
             </div>
-            <button class="btn btn-primary" onclick="runLiveVerificationSuite()">Run Live C Backend Verification</button>
+            <button class="btn btn-primary" onclick="runLiveVerificationSuite()">Run Live C Backend
+              Verification</button>
           </div>
           <div id="testCentreRoot"></div>
         </section>
@@ -746,7 +927,8 @@
           <div class="section-header">
             <div>
               <h1 class="section-title">Administrator Telemetry &amp; Control</h1>
-              <p class="section-subtitle">Internal fleet utilization, revenue simulation, and data store diagnostics.</p>
+              <p class="section-subtitle">Internal fleet utilization, revenue simulation, and data store diagnostics.
+              </p>
             </div>
           </div>
           <div id="adminConsoleRoot"></div>
@@ -757,7 +939,8 @@
           <div class="section-header">
             <div>
               <h1 class="section-title">Passenger Registry &amp; Cancellation Audit</h1>
-              <p class="section-subtitle">Internal passenger records, cancellation history, and FIFO promotion events.</p>
+              <p class="section-subtitle">Internal passenger records, cancellation history, and FIFO promotion events.
+              </p>
             </div>
           </div>
           <div id="adminAuditRoot"></div>
@@ -768,7 +951,8 @@
           <div class="section-header">
             <div>
               <h1 class="section-title">Fleet &amp; Station Manager</h1>
-              <p class="section-subtitle">Add or remove trains, register new stations, and reset demonstration state.</p>
+              <p class="section-subtitle">Add or remove trains, register new stations, and reset demonstration state.
+              </p>
             </div>
           </div>
           <div id="adminFleetRoot"></div>
@@ -783,9 +967,16 @@
             </div>
           </div>
           <div class="card" style="display:flex;flex-direction:column;gap:14px;">
-            <p><strong>RAAHI</strong> (meaning <em>traveller</em>) is an educational Data Structures and Applications mini project built to demonstrate how railway reservations, seat allocations, cancellations, and FIFO waiting-list promotions work in <strong>C programming</strong> with binary file persistence.</p>
-            <div style="padding:14px;border-radius:10px;background:var(--status-wl-bg);color:var(--text-primary);font-size:0.9rem;">
-              <strong>Authenticity &amp; Simulation Notice:</strong> Static train numbers, station codes, and reference schedules are sourced from public Indian Railways enquiry references (<code>indianrail.gov.in</code> / <code>enquiry.indianrail.gov.in</code>). All seat availability, PNR numbers, fares, waiting-list positions, and bookings are <strong>simulated locally</strong> for academic demonstration. RAAHI is not an official IRCTC or Indian Railways booking portal.
+            <p><strong>RAAHI</strong> (meaning <em>traveller</em>) is an educational Data Structures and Applications
+              mini project built to demonstrate how railway reservations, seat allocations, cancellations, and FIFO
+              waiting-list promotions work in <strong>C programming</strong> with binary file persistence.</p>
+            <div
+              style="padding:14px;border-radius:10px;background:var(--status-wl-bg);color:var(--text-primary);font-size:0.9rem;">
+              <strong>Authenticity &amp; Simulation Notice:</strong> Static train numbers, station codes, and reference
+              schedules are sourced from public Indian Railways enquiry references (<code>indianrail.gov.in</code> /
+              <code>enquiry.indianrail.gov.in</code>). All seat availability, PNR numbers, fares, waiting-list
+              positions, and bookings are <strong>simulated locally</strong> for academic demonstration. RAAHI is not an
+              official IRCTC or Indian Railways booking portal.
             </div>
           </div>
         </section>
@@ -796,21 +987,28 @@
         <div class="footer-grid">
           <div>
             <div style="font-weight:800;font-size:1.1rem;letter-spacing:0.06em;">RAAHI</div>
-            <div style="font-size:0.82rem;color:var(--accent-primary);margin-bottom:8px;">Every journey has a better way.</div>
-            <p style="font-size:0.8rem;color:var(--text-muted);">Data Structures &amp; Applications Mini Project &bull; HTML5, CSS3, Vanilla JS &amp; Pure C Backend.</p>
+            <div style="font-size:0.82rem;color:var(--accent-primary);margin-bottom:8px;">Every journey has a better
+              way.</div>
+            <p style="font-size:0.8rem;color:var(--text-muted);">Data Structures &amp; Applications Mini Project &bull;
+              HTML5, CSS3, Vanilla JS &amp; Pure C Backend.</p>
           </div>
           <div>
             <div style="font-weight:700;font-size:0.85rem;margin-bottom:8px;">Quick Navigation</div>
             <div style="display:flex;flex-direction:column;gap:4px;font-size:0.82rem;">
-              <a href="#" onclick="navigateTo('find-trains');return false;" style="color:var(--text-secondary);">Find Trains</a>
-              <a href="#" onclick="navigateTo('book-tickets');return false;" style="color:var(--text-secondary);">Book Tickets</a>
-              <a href="#" onclick="navigateTo('waiting-list');return false;" style="color:var(--text-secondary);">Waiting List Tracker</a>
-              <a href="#" onclick="navigateTo('ds-lab');return false;" style="color:var(--text-secondary);">Data Structures Lab</a>
+              <a href="#" onclick="navigateTo('find-trains');return false;" style="color:var(--text-secondary);">Find
+                Trains</a>
+              <a href="#" onclick="navigateTo('book-tickets');return false;" style="color:var(--text-secondary);">Book
+                Tickets</a>
+              <a href="#" onclick="navigateTo('waiting-list');return false;"
+                style="color:var(--text-secondary);">Waiting List Tracker</a>
+              <a href="#" onclick="navigateTo('ds-lab');return false;" style="color:var(--text-secondary);">Data
+                Structures Lab</a>
             </div>
           </div>
           <div>
             <div style="font-weight:700;font-size:0.85rem;margin-bottom:8px;">Simulation Disclaimer</div>
-            <p style="font-size:0.78rem;color:var(--text-muted);">Educational railway reservation simulation. Not affiliated with IRCTC or Indian Railways. Reference schedules verified 2026-12-20.</p>
+            <p style="font-size:0.78rem;color:var(--text-muted);">Educational railway reservation simulation. Not
+              affiliated with IRCTC or Indian Railways. Reference schedules verified 2026-12-20.</p>
           </div>
         </div>
       </footer>
@@ -833,4 +1031,5 @@
   <script src="ds-lab.js"></script>
   <script src="report-data.js"></script>
 </body>
+
 </html>
