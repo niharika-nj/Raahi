@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="raahiMonoBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="60%" stop-color="#0F4C5C"/>
-      <stop offset="100%" stop-color="#0D9488"/>
+    <linearGradient id="raahiCrestBg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0F172A"/>
     </linearGradient>
-    <linearGradient id="raahiGold" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FDE047"/>
+    <linearGradient id="raahiPin" x1="20" y1="12" x2="44" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A"/>
       <stop offset="100%" stop-color="#F59E0B"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#raahiMonoBg)"/>
-  <!-- Twin Express Rail Tracks forming an abstract "R" + Forward Arrow -->
-  <path d="M18 48 V18 H34 C41 18 45 22 45 27.5 C45 33 41 36.5 34 36.5 H23" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M31 36.5 L45 48" stroke="url(#raahiGold)" stroke-width="4.5" stroke-linecap="round"/>
-  <!-- Express Speed Rail Accent -->
-  <path d="M14 52 H50" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round"/>
-  <circle cx="46" cy="20" r="3" fill="#2DD4BF"/>
+  <rect width="64" height="64" rx="18" fill="url(#raahiCrestBg)"/>
+  <!-- Sweeping Twin Journey Rails -->
+  <path d="M12 46 C22 46, 26 26, 40 26 H52" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M12 52 C26 52, 30 32, 44 32 H52" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+  <!-- Stylized Location Pin / Horizon Beacon -->
+  <path d="M32 11 C25.5 11 20.5 16 20.5 22.5 C20.5 30.5 32 41 32 41 C32 41 43.5 30.5 43.5 22.5 C43.5 16 38.5 11 32 11 Z" fill="url(#raahiPin)" stroke="#0F172A" stroke-width="1.8"/>
+  <circle cx="32" cy="22" r="4" fill="#0F172A"/>
 </svg>
