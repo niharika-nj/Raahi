@@ -43,6 +43,7 @@ int fm_save_all(void);
 
 /* Seed & Reset */
 void fm_seed_initial_data(void);
+void fm_seed_demo_bookings(void);
 void fm_reset_demo_data(void);
 
 /* Activity logger */

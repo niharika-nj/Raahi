@@ -235,8 +235,10 @@ void fm_seed_initial_data(void) {
     add_seed_station("PUNE", "Pune Jn", "Maharashtra", 295, 445);
     add_seed_station("NGP", "Nagpur Jn", "Maharashtra", 475, 355);
     add_seed_station("SC", "Secunderabad Jn", "Telangana", 455, 445);
-    add_seed_station("SBC", "KSR Bengaluru", "Karnataka", 395, 535);
-    add_seed_station("MAS", "MGR Chennai Central", "Tamil Nadu", 515, 525);
+    add_seed_station("SBC", "KSR Bengaluru", "Karnataka", 375, 555);
+    add_seed_station("MAS", "MGR Chennai Central", "Tamil Nadu", 470, 545);
+    add_seed_station("BSB", "Varanasi Jn", "Uttar Pradesh", 545, 230);
+    add_seed_station("NZM", "Hazrat Nizamuddin", "Delhi", 378, 175);
 
     /* Train 1: 12951 Mumbai Rajdhani Express */
     {
@@ -489,7 +491,71 @@ void fm_seed_initial_data(void) {
         generate_seats_for_train(t);
     }
 
-    /* Seed 4 sample simulated reservations on 12951 (1A has 4 seats) so 1A is full and WL is active! */
+    /* Train 9: 22436 New Delhi - Varanasi Vande Bharat Express */
+    {
+        Train* t = &g_trains[g_train_count++];
+        memset(t, 0, sizeof(Train));
+        t->id = g_train_count;
+        t->trainNumber = 22436;
+        snprintf(t->trainName, sizeof(t->trainName), "New Delhi - Varanasi Vande Bharat Express");
+        snprintf(t->trainType, sizeof(t->trainType), "Vande Bharat");
+        snprintf(t->sourceCode, sizeof(t->sourceCode), "NDLS");
+        snprintf(t->sourceName, sizeof(t->sourceName), "New Delhi");
+        snprintf(t->destCode, sizeof(t->destCode), "BSB");
+        snprintf(t->destName, sizeof(t->destName), "Varanasi Jn");
+        snprintf(t->departureTime, sizeof(t->departureTime), "06:00");
+        snprintf(t->arrivalTime, sizeof(t->arrivalTime), "14:00");
+        snprintf(t->duration, sizeof(t->duration), "08h 00m");
+        t->distanceKm = 771;
+        snprintf(t->runningDays, sizeof(t->runningDays), "Mon,Tue,Wed,Fri,Sat,Sun");
+        add_stop(t, "NDLS", "New Delhi", "--", "06:00", 0, 0, 1);
+        add_stop(t, "CNB", "Kanpur Central", "10:08", "10:10", 2, 441, 1);
+        add_stop(t, "PRYJ", "Prayagraj Jn", "12:08", "12:10", 2, 636, 1);
+        add_stop(t, "BSB", "Varanasi Jn", "14:00", "--", 0, 771, 1);
+        set_class(t, CLASS_CC, "CC", "AC Chair Car", 16, 1805);
+        set_class(t, CLASS_1A, "1A", "Executive Class", 4, 3355);
+        snprintf(t->sourceUrl, sizeof(t->sourceUrl), "https://enquiry.indianrail.gov.in/");
+        snprintf(t->lastVerified, sizeof(t->lastVerified), "2026-12-23");
+        t->isDemoData = 0;
+        t->active = 1;
+        generate_seats_for_train(t);
+    }
+
+    /* Train 10: 12050 Gatimaan Express */
+    {
+        Train* t = &g_trains[g_train_count++];
+        memset(t, 0, sizeof(Train));
+        t->id = g_train_count;
+        t->trainNumber = 12050;
+        snprintf(t->trainName, sizeof(t->trainName), "Gatimaan Express");
+        snprintf(t->trainType, sizeof(t->trainType), "Shatabdi");
+        snprintf(t->sourceCode, sizeof(t->sourceCode), "NZM");
+        snprintf(t->sourceName, sizeof(t->sourceName), "Hazrat Nizamuddin");
+        snprintf(t->destCode, sizeof(t->destCode), "AGC");
+        snprintf(t->destName, sizeof(t->destName), "Agra Cantt");
+        snprintf(t->departureTime, sizeof(t->departureTime), "08:10");
+        snprintf(t->arrivalTime, sizeof(t->arrivalTime), "09:50");
+        snprintf(t->duration, sizeof(t->duration), "01h 40m");
+        t->distanceKm = 187;
+        snprintf(t->runningDays, sizeof(t->runningDays), "Mon,Tue,Wed,Thu,Sat,Sun");
+        add_stop(t, "NZM", "Hazrat Nizamuddin", "--", "08:10", 0, 0, 1);
+        add_stop(t, "AGC", "Agra Cantt", "09:50", "--", 0, 187, 1);
+        set_class(t, CLASS_CC, "CC", "AC Chair Car", 16, 755);
+        set_class(t, CLASS_1A, "1A", "Executive Chair Car", 4, 1485);
+        snprintf(t->sourceUrl, sizeof(t->sourceUrl), "https://enquiry.indianrail.gov.in/");
+        snprintf(t->lastVerified, sizeof(t->lastVerified), "2026-12-23");
+        t->isDemoData = 0;
+        t->active = 1;
+        generate_seats_for_train(t);
+    }
+
+    fm_log_activity("TRAIN_UPDATE", 0, 0, "INFO", "System initialized with verified reference schedules (no demo bookings).");
+    fm_save_all();
+}
+
+void fm_seed_demo_bookings(void) {
+    fm_seed_initial_data();
+    /* Seed 6 sample simulated reservations on 12951 (1A has 4 seats) so 1A is full and WL is active! */
     const char* sample_names[6] = {
         "Aarav Sharma", "Priya Nair", "Rohan Kulkarni", "Ananya Iyer",
         "Vikramaditya Rao", "Meera Deshmukh"

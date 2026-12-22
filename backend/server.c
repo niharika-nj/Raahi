@@ -190,6 +190,73 @@ static void handle_stats(socket_t sock) {
     jbuf_free(&jb);
 }
 
+static void handle_admin_internal(socket_t sock) {
+    JsonBuf jb;
+    jbuf_init(&jb, 16384);
+    long totalRev = 0;
+
+    jbuf_append(&jb, "{\"ok\":true,\"occupancy\":[");
+    int firstOcc = 1;
+    for (int i = 0; i < g_train_count; i++) {
+        Train* t = &g_trains[i];
+        if (!t->active) continue;
+        for (int c = 0; c < MAX_CLASSES; c++) {
+            if (!t->classes[c].enabled) continue;
+            int total = t->classes[c].totalSeats;
+            int avail = train_count_available_seats(t->trainNumber, t->classes[c].code);
+            int booked = total - avail;
+            if (booked < 0) booked = 0;
+            int pct = total > 0 ? (booked * 100) / total : 0;
+            long rev = (long)booked * (long)t->classes[c].baseFare;
+            totalRev += rev;
+            if (!firstOcc) jbuf_append(&jb, ",");
+            firstOcc = 0;
+            jbuf_append(&jb, "{");
+            jbuf_appendf(&jb, "\"trainNumber\":%d,", t->trainNumber);
+            jbuf_append(&jb, "\"trainName\":"); jbuf_append_escaped(&jb, t->trainName); jbuf_append(&jb, ",");
+            jbuf_append(&jb, "\"classCode\":"); jbuf_append_escaped(&jb, t->classes[c].code); jbuf_append(&jb, ",");
+            jbuf_appendf(&jb, "\"booked\":%d,\"total\":%d,\"pct\":%d,\"revenue\":%ld", booked, total, pct, rev);
+            jbuf_append(&jb, "}");
+        }
+    }
+    jbuf_appendf(&jb, "],\"simulatedRevenue\":%ld,", totalRev);
+
+    jbuf_append(&jb, "\"passengers\":[");
+    for (int i = 0; i < g_passenger_count; i++) {
+        if (i > 0) jbuf_append(&jb, ",");
+        jbuf_append(&jb, "{");
+        jbuf_appendf(&jb, "\"passengerId\":%d,", g_passengers[i].passengerId);
+        jbuf_append(&jb, "\"name\":"); jbuf_append_escaped(&jb, g_passengers[i].name); jbuf_append(&jb, ",");
+        jbuf_appendf(&jb, "\"age\":%d,", g_passengers[i].age);
+        jbuf_append(&jb, "\"gender\":"); jbuf_append_escaped(&jb, g_passengers[i].gender);
+        jbuf_append(&jb, "}");
+    }
+    jbuf_append(&jb, "],\"cancellations\":[");
+    for (int i = g_cancellation_count - 1; i >= 0; i--) {
+        if (i < g_cancellation_count - 1) jbuf_append(&jb, ",");
+        Cancellation* cn = &g_cancellations[i];
+        jbuf_append(&jb, "{");
+        jbuf_appendf(&jb, "\"cancellationId\":%d,\"pnr\":%d,\"trainNumber\":%d,", cn->cancellationId, cn->pnr, cn->trainNumber);
+        jbuf_append(&jb, "\"passengerName\":"); jbuf_append_escaped(&jb, cn->passengerName); jbuf_append(&jb, ",");
+        jbuf_appendf(&jb, "\"promotedPnr\":%d,", cn->promotedPnr);
+        jbuf_append(&jb, "\"promotedName\":"); jbuf_append_escaped(&jb, cn->promotedName); jbuf_append(&jb, ",");
+        jbuf_append(&jb, "\"cancelledAt\":"); jbuf_append_escaped(&jb, cn->cancelledAt);
+        jbuf_append(&jb, "}");
+    }
+    jbuf_append(&jb, "],");
+
+    int activeTrains = 0;
+    for (int i = 0; i < g_train_count; i++) if (g_trains[i].active) activeTrains++;
+    jbuf_appendf(&jb,
+        "\"storage\":{\"trains\":%d,\"stations\":%d,\"seats\":%d,\"passengers\":%d,"
+        "\"reservations\":%d,\"waiting_list\":%d,\"cancellations\":%d,\"activity\":%d}}",
+        activeTrains, g_station_count, g_seat_count, g_passenger_count,
+        g_reservation_count, g_waiting_count, g_cancellation_count, g_activity_count);
+
+    send_json(sock, 200, jb.data);
+    jbuf_free(&jb);
+}
+
 static void handle_stations(socket_t sock) {
     JsonBuf jb;
     jbuf_init(&jb, 4096);
@@ -523,6 +590,10 @@ static void handle_request(socket_t sock, const char* reqBuf, int reqLen) {
         handle_stats(sock);
         return;
     }
+    if (strcmp(method, "GET") == 0 && strcmp(path, "/api/admin/internal") == 0) {
+        handle_admin_internal(sock);
+        return;
+    }
     if (strcmp(method, "GET") == 0 && strcmp(path, "/api/stations") == 0) {
         handle_stations(sock);
         return;
@@ -695,9 +766,14 @@ static void handle_request(socket_t sock, const char* reqBuf, int reqLen) {
         send_json(sock, 201, "{\"ok\":true,\"message\":\"Station added.\"}");
         return;
     }
+    if (strcmp(method, "POST") == 0 && strcmp(path, "/api/demo/seed") == 0) {
+        fm_seed_demo_bookings();
+        send_json(sock, 200, "{\"ok\":true,\"message\":\"Demo simulation data loaded (4 CNF + 2 WL on 12951 1A).\"}");
+        return;
+    }
     if (strcmp(method, "POST") == 0 && strcmp(path, "/api/admin/reset") == 0) {
         fm_reset_demo_data();
-        send_json(sock, 200, "{\"ok\":true,\"message\":\"Demonstration dataset reset.\"}");
+        send_json(sock, 200, "{\"ok\":true,\"message\":\"All bookings cleared to clean state.\"}");
         return;
     }
 
